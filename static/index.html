@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waiter Tip Predictor Pro</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Waiter's Tip Predictor <span class="badge">PRO</span></h1>
+            <p>Predict your waiter's tip amount using state-of-the-art XGBoost machine learning.</p>
+        </header>
+
+        <main class="prediction-card glass-panel">
+            <form id="prediction-form">
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="total_bill">Total Bill ($)</label>
+                        <input type="number" id="total_bill" name="total_bill" step="0.01" min="0"
+                            placeholder="e.g. 45.50" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="size">Party Size</label>
+                        <input type="number" id="size" name="size" min="1" max="20" placeholder="e.g. 3" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="sex">Gender</label>
+                        <div class="custom-select">
+                            <select id="sex" name="sex" required>
+                                <option value="" disabled selected>Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="smoker">Smoker?</label>
+                        <div class="custom-select">
+                            <select id="smoker" name="smoker" required>
+                                <option value="" disabled selected>Select option</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="day">Day</label>
+                        <div class="custom-select">
+                            <select id="day" name="day" required>
+                                <option value="" disabled selected>Select day</option>
+                                <option value="Thur">Thursday</option>
+                                <option value="Fri">Friday</option>
+                                <option value="Sat">Saturday</option>
+                                <option value="Sun">Sunday</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="time">Time</label>
+                        <div class="custom-select">
+                            <select id="time" name="time" required>
+                                <option value="" disabled selected>Select time</option>
+                                <option value="Lunch">Lunch</option>
+                                <option value="Dinner">Dinner</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="predict-btn" class="btn-primary">
+                    <span class="btn-text">Predict Tip Amount</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </form>
+
+            <div id="result-container" class="result-container hidden">
+                <h3>Predicted Tip</h3>
+                <div class="amount-display">
+                    <span class="currency">$</span>
+                    <span id="predicted-amount">0.00</span>
+                </div>
+                <p class="confidence">Powered by XGBoost Output</p>
+                <button type="button" id="reset-btn" class="btn-secondary">Calculate Another</button>
+            </div>
+
+            <div id="error-message" class="error-message hidden">
+                <p>Oops! Something went wrong.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
